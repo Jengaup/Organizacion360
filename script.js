@@ -7,9 +7,20 @@
   var header = document.getElementById('site-header');
   var nav = document.getElementById('main-nav');
   var toggle = document.getElementById('nav-toggle');
-  var floating = document.querySelector('.floating-cta');
+  var floating = document.querySelector('.floating-stack');
 
-  /* --- Header shadow + floating CTA on scroll --- */
+  /* --- Tema claro / oscuro --- */
+  var themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      var next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('o360-theme', next); } catch (e) {}
+    });
+  }
+
+  /* --- Header shadow + botones flotantes al hacer scroll --- */
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
     header.classList.toggle('scrolled', y > 10);
@@ -18,7 +29,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* --- Mobile menu --- */
+  /* --- Menú móvil --- */
   function closeMenu() {
     nav.classList.remove('open');
     toggle.setAttribute('aria-expanded', 'false');
@@ -31,10 +42,28 @@
     a.addEventListener('click', closeMenu);
   });
 
+  /* --- Acordeón de preguntas frecuentes --- */
+  document.querySelectorAll('.faq-q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.faq-item');
+      var isOpen = item.classList.contains('open');
+      // Cierra los demás (comportamiento tipo acordeón)
+      document.querySelectorAll('.faq-item.open').forEach(function (other) {
+        if (other !== item) {
+          other.classList.remove('open');
+          other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        }
+      });
+      item.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
+    });
+  });
+
   /* --- Reveal on scroll --- */
   var revealEls = document.querySelectorAll(
     '.value-card, .audience-list li, .service-item, .exp-card, .tech-card, ' +
-    '.why-card, .section-head, .spaces-copy, .contact-form, .hero-card'
+    '.why-card, .section-head, .spaces-copy, .contact-form, .hero-card, ' +
+    '.testimonial-card, .faq-item'
   );
   revealEls.forEach(function (el) { el.classList.add('reveal'); });
 
@@ -52,17 +81,17 @@
       });
     }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
     revealEls.forEach(function (el) { io.observe(el); });
-    // Safety net: never leave content hidden if the observer misses an element.
+    // Red de seguridad: nunca dejar contenido oculto si el observer falla.
     window.setTimeout(revealAll, 2600);
   } else {
     revealAll();
   }
 
-  /* --- Current year --- */
+  /* --- Año actual --- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* --- Contact form (opens email client with prefilled message) --- */
+  /* --- Formulario de contacto (abre el correo con el mensaje) --- */
   var form = document.getElementById('contact-form');
   var note = document.getElementById('form-note');
   if (form) {
@@ -72,9 +101,7 @@
         form.reportValidity();
         return;
       }
-      var nombre = encodeURIComponent(form.nombre.value.trim());
       var email = form.email.value.trim();
-      var telefono = encodeURIComponent(form.telefono.value.trim());
       var mensaje = form.mensaje.value.trim();
 
       var subject = encodeURIComponent('Solicitud de consulta — ' + form.nombre.value.trim());
