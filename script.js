@@ -284,6 +284,24 @@
     revealAll();
   }
 
+  /* --- Correo del negocio (ensamblado desde partes para no exponerlo en
+         texto plano y dificultar la recolección por bots de spam). --- */
+  var EMAIL_USER = 'torresanamaris';
+  var EMAIL_DOMAIN = 'yahoo.com';
+  function businessEmail() { return EMAIL_USER + '@' + EMAIL_DOMAIN; }
+
+  // Convierte los marcadores .js-email en enlaces mailto reales.
+  document.querySelectorAll('.js-email').forEach(function (a) {
+    var u = a.getAttribute('data-u');
+    var d = a.getAttribute('data-d');
+    if (!u || !d) return;
+    var addr = u + '@' + d;
+    a.setAttribute('href', 'mailto:' + addr);
+    a.textContent = addr;
+    a.removeAttribute('data-u');
+    a.removeAttribute('data-d');
+  });
+
   /* --- Año actual --- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -321,7 +339,7 @@
       );
 
       window.location.href =
-        'mailto:torresanamaris@yahoo.com?subject=' + encodeURIComponent(subjectText) + '&body=' + body;
+        'mailto:' + businessEmail() + '?subject=' + encodeURIComponent(subjectText) + '&body=' + body;
 
       note.textContent = lang === 'en' ? I18N.en['form.note.ok'] : ES['form.note.ok'];
       form.reset();
