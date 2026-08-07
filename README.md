@@ -39,6 +39,39 @@ todo Puerto Rico.
 > **Nota:** los testimonios son ejemplos ilustrativos. Sustitúyelos por reseñas reales
 > de tus clientes en la sección `#testimonios` de `index.html`.
 
+## Seguridad
+
+Medidas aplicadas (endurecimiento real, sin trucos que estorben al usuario):
+
+- **Content-Security-Policy (CSP)** estricta: solo se permiten recursos del propio
+  sitio más las tipografías de Google. Bloquea inyección de scripts (XSS), objetos y
+  orígenes no autorizados. El JS de inicio va en `theme-init.js` para evitar
+  `'unsafe-inline'`.
+- **Anti-clickjacking**: `theme-init.js` impide que la página se muestre incrustada
+  en un `<iframe>` de otro sitio (protección contra *UI redressing*).
+- **Ofuscación del correo**: el email no aparece en texto plano en `index.html` ni en
+  `script.js`; se arma con JavaScript, lo que dificulta la recolección por bots de spam.
+- **Referrer-Policy** `strict-origin-when-cross-origin` y enlaces externos con
+  `rel="noopener noreferrer nofollow"`.
+- **`robots.txt`**: permite a Google/Bing/DuckDuckGo indexar (para que te encuentren
+  clientes) y bloquea rastreadores de IA/scraping masivo (GPTBot, CCBot, ClaudeBot,
+  PerplexityBot, Bytespider, etc.).
+- **HTTPS/HSTS**: lo aplica GitHub Pages automáticamente en `*.github.io`.
+
+### Límites honestos
+
+- Una página **pública no se puede volver imposible de copiar**: el navegador de cada
+  visitante descarga el contenido, así que un scraper decidido que ejecute JavaScript
+  siempre podrá leer lo público. Estas medidas **elevan la barrera** y bloquean los
+  ataques comunes, pero no existe el 100 %.
+- `robots.txt` es una norma de **cortesía**: los buscadores serios la respetan; un bot
+  malicioso puede ignorarla. Además, en un *project site* (`usuario.github.io/repo/`) el
+  `robots.txt` es plenamente efectivo solo con dominio propio o *user site*.
+- No se incluyen bloqueos de clic derecho / DevTools: son inútiles (se saltan al
+  instante), perjudican la accesibilidad y el SEO.
+- Para contenido **realmente privado** hace falta autenticación y lógica de servidor
+  (algo que GitHub Pages, al ser hosting estático, no ofrece).
+
 ## Cómo verlo
 
 Abre `index.html` en cualquier navegador, o sirve la carpeta con un servidor estático:
