@@ -216,7 +216,27 @@ h1, h2, h3, h4 {
 .nav-cta:hover { background: var(--navy-soft); }
 :root[data-theme="dark"] .nav-cta:hover { background: var(--green-dark); }
 
-.header-actions { display: flex; align-items: center; gap: .6rem; }
+.header-actions { display: flex; align-items: center; gap: .55rem; }
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  height: 42px;
+  padding: 0 .85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--heading);
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: .82rem;
+  letter-spacing: .04em;
+  transition: background .2s, transform .2s, border-color .2s;
+}
+.lang-toggle:hover { transform: translateY(-1px); border-color: var(--green); }
+.lang-toggle .ic { color: var(--green); }
 
 .theme-toggle {
   display: grid;
