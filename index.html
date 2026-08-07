@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,6 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Organiza360 · Del desorden a la productividad" />
   <meta property="og:description" content="Transformamos tu oficina, optimizamos tu tiempo e impulsamos tu éxito. Servicio en todo Puerto Rico." />
+  <meta property="og:image" content="assets/logo-mark.svg" />
   <meta property="og:locale" content="es_PR" />
 
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg" />
@@ -18,6 +19,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Evita parpadeo de tema: aplica el tema guardado antes de pintar -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('o360-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- SEO local: negocio local -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Organiza360",
+    "description": "Soluciones integrales de organización administrativa, tecnológica y digital para profesionales y negocios.",
+    "email": "torresanamaris@yahoo.com",
+    "telephone": "+1-919-440-6492",
+    "areaServed": { "@type": "State", "name": "Puerto Rico" },
+    "slogan": "Del desorden a la productividad",
+    "knowsAbout": ["Organización de oficinas", "Digitalización de documentos", "SULME", "Automatización de procesos"]
+  }
+  </script>
 </head>
 <body>
 
@@ -36,13 +63,21 @@
         <a href="#servicios">Servicios</a>
         <a href="#para-quienes">Para quién</a>
         <a href="#experiencia">Experiencia</a>
-        <a href="#tecnologia">Tecnología</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#faq">Preguntas</a>
         <a href="#contacto" class="nav-cta">Contáctame</a>
       </nav>
 
-      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
+          <svg class="ic ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="ic ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -90,22 +125,30 @@
     <section class="values" aria-label="Nuestro valor">
       <div class="container values-grid">
         <article class="value-card">
-          <div class="value-icon icon-navy">📁</div>
+          <div class="value-icon icon-navy">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+          </div>
           <h3>Más orden</h3>
           <p>Encuentra lo que necesitas justo cuando lo necesitas.</p>
         </article>
         <article class="value-card">
-          <div class="value-icon icon-green">⏱️</div>
+          <div class="value-icon icon-green">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
           <h3>Ahorro de tiempo</h3>
           <p>Procesos eficientes que te devuelven tiempo valioso.</p>
         </article>
         <article class="value-card">
-          <div class="value-icon icon-navy">✅</div>
+          <div class="value-icon icon-navy">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
           <h3>Cumplimiento</h3>
           <p>Sistemas organizados que cumplen con las regulaciones.</p>
         </article>
         <article class="value-card">
-          <div class="value-icon icon-green">🔒</div>
+          <div class="value-icon icon-green">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
           <h3>Confidencialidad</h3>
           <p>Manejo seguro y profesional de tu información.</p>
         </article>
@@ -138,17 +181,17 @@
           <h2>Todo lo que tu oficina necesita, en un solo lugar</h2>
         </div>
         <div class="services-grid">
-          <div class="service-item"><span class="check">✔</span>Organización de oficinas y espacios de trabajo</div>
-          <div class="service-item"><span class="check">✔</span>Clasificación y organización de expedientes físicos y electrónicos</div>
-          <div class="service-item"><span class="check">✔</span>Digitalización de documentos</div>
-          <div class="service-item"><span class="check">✔</span>Creación de sistemas de archivo físico y digital</div>
-          <div class="service-item"><span class="check">✔</span>Depuración y organización de documentos</div>
-          <div class="service-item"><span class="check">✔</span>Diseño de procesos y procedimientos para el manejo de información</div>
-          <div class="service-item"><span class="check">✔</span>Organización de nóminas en programas digitales</div>
-          <div class="service-item"><span class="check">✔</span>Conocimiento en <strong>SULME</strong></div>
-          <div class="service-item"><span class="check">✔</span>Capacitación al personal para mantener el sistema</div>
-          <div class="service-item"><span class="check">✔</span>Auditoría de organización y mejoras continuas</div>
-          <div class="service-item"><span class="check">✔</span>Respaldo, control y seguridad de la información</div>
+          <div class="service-item"><span class="check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Organización de oficinas y espacios de trabajo</div>
+          <div class="service-item"><span class="check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Clasificación y organización de expedientes físicos y electrónicos</div>
+          <div class="service-item"><span class="check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Digitalización de documentos</div>
+          <div class="service-item"><span class="check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Creación de sistemas de archivo físico y digital</div>
+          <div class="service-item"><span class="check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Depuración y organización de documentos</div>
+          <div class="service-item"><span class="check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Diseño de procesos y procedimientos para el manejo de información</div>
+          <div class="service-item"><span class="check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Organización de nóminas en programas digitales</div>
+          <div class="service-item"><span class="check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Conocimiento en <strong>SULME</strong></div>
+          <div class="service-item"><span class="check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Capacitación al personal para mantener el sistema</div>
+          <div class="service-item"><span class="check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Auditoría de organización y mejoras continuas</div>
+          <div class="service-item"><span class="check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Respaldo, control y seguridad de la información</div>
         </div>
       </div>
     </section>
@@ -162,17 +205,23 @@
         </div>
         <div class="experience-grid">
           <article class="exp-card">
-            <div class="exp-icon">⚖️</div>
+            <div class="exp-icon">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+            </div>
             <h3>Área legal</h3>
             <p>Organización de expedientes de casos, documentos legales, contratos y archivos confidenciales.</p>
           </article>
           <article class="exp-card">
-            <div class="exp-icon">🩺</div>
+            <div class="exp-icon">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>
+            </div>
             <h3>Área médica</h3>
             <p>Manejo y organización de historias clínicas, récords de pacientes, facturación y documentación administrativa.</p>
           </article>
           <article class="exp-card">
-            <div class="exp-icon">💚</div>
+            <div class="exp-icon">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </div>
             <h3>Hogares de ancianos</h3>
             <p>Organización de expedientes de residentes, documentación médica, nóminas, cumplimiento y procesos administrativos.</p>
           </article>
@@ -190,27 +239,27 @@
         </div>
         <div class="tech-grid">
           <article class="tech-card">
-            <span class="tech-badge">&lt;/&gt;</span>
+            <span class="tech-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
             <h4>Aplicaciones a la medida</h4>
             <p>Desarrollo de aplicaciones que se adaptan a tus procesos.</p>
           </article>
           <article class="tech-card">
-            <span class="tech-badge">🌐</span>
+            <span class="tech-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
             <h4>Páginas de internet</h4>
             <p>Diseño de páginas web modernas, funcionales y responsivas.</p>
           </article>
           <article class="tech-card">
-            <span class="tech-badge">🗄️</span>
+            <span class="tech-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></span>
             <h4>Sistemas administrativos</h4>
             <p>Desarrollo e implementación de sistemas para gestión de información y control.</p>
           </article>
           <article class="tech-card">
-            <span class="tech-badge">⚙️</span>
+            <span class="tech-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>
             <h4>Automatización de procesos</h4>
             <p>Optimizamos tus procesos con herramientas tecnológicas eficientes.</p>
           </article>
           <article class="tech-card">
-            <span class="tech-badge">☁️</span>
+            <span class="tech-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17 4-4 4 4"/></svg></span>
             <h4>Integración y respaldo</h4>
             <p>Conectamos, respaldamos y protegemos tu información en la nube.</p>
           </article>
@@ -233,8 +282,37 @@
         </div>
         <div class="spaces-art" aria-hidden="true">
           <div class="spaces-blob"></div>
-          <span class="spaces-emoji">🪴</span>
-          <span class="spaces-emoji chair">🪑</span>
+          <svg class="spaces-svg sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+          <svg class="spaces-svg sofa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIOS ================= -->
+    <!-- NOTA: reemplaza estos testimonios de ejemplo por reseñas reales de tus clientes. -->
+    <section class="testimonials" id="testimonios">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Lo que dicen los clientes</span>
+          <h2>Resultados que se sienten desde el primer día</h2>
+          <p class="placeholder-note">Ejemplos ilustrativos — sustitúyelos por testimonios reales de tus clientes.</p>
+        </div>
+        <div class="testimonials-grid">
+          <figure class="testimonial-card">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote>“Transformó por completo nuestro archivo de expedientes. Ahora encontramos cualquier documento en segundos y cumplimos con todas las regulaciones.”</blockquote>
+            <figcaption><span class="avatar">MR</span><span><strong>María R.</strong><small>Oficina médica</small></span></figcaption>
+          </figure>
+          <figure class="testimonial-card">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote>“Profesional, discreta y sumamente organizada. Digitalizó nuestros contratos y diseñó un sistema que el personal mantiene sin problemas.”</blockquote>
+            <figcaption><span class="avatar">JT</span><span><strong>J. Torres</strong><small>Bufete legal</small></span></figcaption>
+          </figure>
+          <figure class="testimonial-card">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote>“Puso en orden nóminas, expedientes de residentes y cumplimiento. Recuperamos tiempo y tranquilidad. La recomiendo totalmente.”</blockquote>
+            <figcaption><span class="avatar">CV</span><span><strong>Carmen V.</strong><small>Hogar de ancianos</small></span></figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -243,25 +321,90 @@
     <section class="why">
       <div class="container why-grid">
         <article class="why-card">
-          <div class="why-icon">🎯</div>
+          <div class="why-icon">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
           <h4>Organización integral</h4>
           <p>Soluciones 360° para tu oficina y negocio.</p>
         </article>
         <article class="why-card">
-          <div class="why-icon">⚙️</div>
+          <div class="why-icon">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
           <h4>Sistemas eficientes</h4>
           <p>Procesos claros que mejoran tu productividad.</p>
         </article>
         <article class="why-card">
-          <div class="why-icon">🤝</div>
+          <div class="why-icon">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+          </div>
           <h4>Compromiso y confianza</h4>
           <p>Trabajamos con ética, discreción y dedicación.</p>
         </article>
         <article class="why-card">
-          <div class="why-icon">📈</div>
+          <div class="why-icon">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </div>
           <h4>Resultados que impactan</h4>
           <p>Menos desorden, más crecimiento.</p>
         </article>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="faq" id="faq">
+      <div class="container faq-inner">
+        <div class="section-head center">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2>Resolvemos tus dudas antes de empezar</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" id="faq1-q" aria-expanded="false" aria-controls="faq1-a">
+              <span>¿En qué áreas tienes experiencia?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" id="faq1-a" role="region" aria-labelledby="faq1-q">
+              <p>Trabajo especialmente con oficinas legales, oficinas médicas y clínicas, y hogares de ancianos, además de consultorios, profesionales independientes y pequeñas y medianas empresas.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" id="faq2-q" aria-expanded="false" aria-controls="faq2-a">
+              <span>¿Ofreces servicio en todo Puerto Rico?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" id="faq2-a" role="region" aria-labelledby="faq2-q">
+              <p>Sí. Brindo servicio en toda la isla, de forma presencial y con apoyo digital según lo que necesite tu negocio.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" id="faq3-q" aria-expanded="false" aria-controls="faq3-a">
+              <span>¿Cómo proteges la confidencialidad de mi información?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" id="faq3-a" role="region" aria-labelledby="faq3-q">
+              <p>Trabajo siempre con ética, discreción y máxima confidencialidad. Diseño sistemas de respaldo, control y seguridad para que tu información esté protegida en todo momento.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" id="faq4-q" aria-expanded="false" aria-controls="faq4-a">
+              <span>¿Manejas documentos físicos y digitales?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" id="faq4-a" role="region" aria-labelledby="faq4-q">
+              <p>Ambos. Organizo y depuro archivos físicos, digitalizo documentos y creo sistemas de archivo físico y digital para que todo esté accesible y ordenado.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" id="faq5-q" aria-expanded="false" aria-controls="faq5-a">
+              <span>¿Cómo empiezo y cuánto cuesta?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" id="faq5-a" role="region" aria-labelledby="faq5-q">
+              <p>Comenzamos con una consulta inicial gratuita para conocer tu oficina y tus necesidades. A partir de ahí preparo una propuesta a tu medida. Escríbeme por el formulario o por WhatsApp y con gusto coordinamos.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -275,18 +418,23 @@
 
           <ul class="contact-list">
             <li>
-              <span class="contact-ico">✉️</span>
+              <span class="contact-ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
               <a href="mailto:torresanamaris@yahoo.com">torresanamaris@yahoo.com</a>
             </li>
             <li>
-              <span class="contact-ico">📞</span>
+              <span class="contact-ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
               <a href="tel:+19194406492">(919) 440-6492</a>
             </li>
             <li>
-              <span class="contact-ico">📍</span>
+              <span class="contact-ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
               <span>Servicio en todo Puerto Rico</span>
             </li>
           </ul>
+
+          <a href="https://wa.me/19194406492?text=Hola%20Ana%2C%20me%20interesa%20una%20consulta%20de%20Organiza360." class="btn btn-whatsapp" target="_blank" rel="noopener">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.359.101 11.945c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.652a11.95 11.95 0 0 0 5.71 1.454h.006c6.585 0 11.946-5.359 11.949-11.945a11.9 11.9 0 0 0-3.487-8.436"/></svg>
+            Escríbeme por WhatsApp
+          </a>
         </div>
 
         <form class="contact-form" id="contact-form" novalidate>
@@ -327,7 +475,8 @@
       <nav class="footer-nav" aria-label="Enlaces del pie de página">
         <a href="#servicios">Servicios</a>
         <a href="#experiencia">Experiencia</a>
-        <a href="#tecnologia">Tecnología</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#faq">Preguntas</a>
         <a href="#contacto">Contacto</a>
       </nav>
       <p class="footer-contact">
@@ -342,7 +491,15 @@
     </div>
   </footer>
 
-  <a href="#contacto" class="floating-cta" aria-label="Contáctame hoy">💬 Contáctame</a>
+  <!-- Botones flotantes -->
+  <div class="floating-stack">
+    <a href="https://wa.me/19194406492?text=Hola%20Ana%2C%20me%20interesa%20una%20consulta%20de%20Organiza360." class="fab fab-whatsapp" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.359.101 11.945c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.652a11.95 11.95 0 0 0 5.71 1.454h.006c6.585 0 11.946-5.359 11.949-11.945a11.9 11.9 0 0 0-3.487-8.436"/></svg>
+    </a>
+    <a href="#contacto" class="fab fab-contact" aria-label="Ir a contacto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </a>
+  </div>
 
   <script src="script.js"></script>
 </body>

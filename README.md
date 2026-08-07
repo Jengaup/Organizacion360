@@ -22,8 +22,22 @@ todo Puerto Rico.
 5. **Experiencia** — área legal, médica y hogares de ancianos.
 6. **Soluciones tecnológicas** — apps a la medida, páginas web, sistemas, automatización.
 7. **Espacios** — decoración, armonización y transformación.
-8. **Por qué elegirnos** — organización integral, sistemas eficientes, compromiso y resultados.
-9. **Contacto** — formulario + datos de contacto.
+8. **Testimonios** — reseñas de clientes _(ejemplos: reemplázalos por reales)_.
+9. **Por qué elegirnos** — organización integral, sistemas eficientes, compromiso y resultados.
+10. **Preguntas frecuentes** — acordeón accesible.
+11. **Contacto** — formulario, WhatsApp y datos de contacto.
+
+## Detalles técnicos
+
+- **Modo claro/oscuro** con tokens de diseño semánticos (estilo shadcn/ui) — se guarda la
+  preferencia en `localStorage` y respeta el tema del sistema.
+- **Iconos SVG** (estilo lucide) en vez de emojis, para consistencia entre dispositivos.
+- **Accesibilidad**: acordeón de FAQ y menú móvil con atributos ARIA.
+- **SEO local**: datos estructurados JSON-LD (`ProfessionalService`) y etiquetas Open Graph.
+- **Botón de WhatsApp** flotante y en la sección de contacto.
+
+> **Nota:** los testimonios son ejemplos ilustrativos. Sustitúyelos por reseñas reales
+> de tus clientes en la sección `#testimonios` de `index.html`.
 
 ## Cómo verlo
 
